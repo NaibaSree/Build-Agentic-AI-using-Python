@@ -6,7 +6,7 @@ from langchain.tools import tool
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.checkpoint.memory import InMemorySaver
 
-from langchain_core.agents import create_agent
+from langchain.agents import create_agent
 
 # Model setup
 
@@ -16,7 +16,7 @@ if not os.getenv("GROQ_API_KEY"):
     sys.exit(1)
     
 MODEL="openai/gpt-oss-120b"
-llm=ChatGroq(
+llm=ChatGroq(   
     model=MODEL,
     temperature=0,
     max_retries=3,
@@ -40,7 +40,7 @@ orders = {
     "7783":{"status":"in_transit","eta":"Friday","city":"Hyderabad"}
 }
 
-wheather={
+weather={
     "Chennai":{"temp":"35C","condition":"sunny"},
     "Bangalore":{"temp":"28C","condition":"cloudy"},
     "Hyderabad":{"temp":"32C","condition":"sunny"}
@@ -57,7 +57,7 @@ def get_order_status(order_id:str) -> str:
 @tool
 def get_weather(city:str) -> str:
     """Get the weather for a city."""
-    return wheather.get(city.strip().lower(), f"Weather data for {city} not found.")
+    return weather.get(city.strip(), f"Weather data for {city} not found.")
 
 def header(title:str):
     print("\n" + "-"*len(title))
@@ -100,7 +100,7 @@ def demo2_agent_with_memory():
         checkpointer=InMemorySaver(),
     )
     
-    config={"configuration":{"thread_id":"customer-42"}}
+    config={"configurable":{"thread_id":"customer-42"}}
     turn1=agent.invoke(
         {"messages":[
             {"role":"user",
@@ -114,7 +114,9 @@ def demo2_agent_with_memory():
         
     turn2=agent.invoke(
         {"messages":[
-            {"role":"user","content":"How is the weather in Chennai?"}]},
+
+            {"role":"user","content":"How is the weather in Hyderabad?"},
+            {"role":"user","content":"What was the order number I asked about?"}]},
 
         config=config
     )

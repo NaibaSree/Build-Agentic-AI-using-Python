@@ -40,4 +40,6 @@ while True:
     print("\n")
     
     messages.append({"role": "assistant", "content": full_response})
+
+
  
